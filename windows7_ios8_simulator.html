@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Windows 7 — симулятор</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#111}
+body{background:#176b9b;background:-webkit-linear-gradient(135deg,#14527e,#43a6c8 55%,#123f70);background:linear-gradient(135deg,#14527e,#43a6c8 55%,#123f70)}
+#desktop{position:absolute;top:0;left:0;right:0;bottom:42px;padding:12px}
+.icon{width:78px;height:82px;text-align:center;color:white;text-shadow:1px 1px 2px #000;display:block;margin:0 0 8px 0;padding:4px 2px;border:1px solid transparent;border-radius:4px;background:transparent;font-size:12px}
+.icon:active{background:rgba(180,220,255,.35);border-color:rgba(255,255,255,.6)}
+.glyph{font-size:34px;display:block;margin-bottom:4px;text-shadow:1px 2px 3px #123}
+#taskbar{position:absolute;bottom:0;left:0;right:0;height:42px;background:rgba(15,35,55,.88);border-top:1px solid #9bc8e3;box-shadow:0 -2px 8px rgba(0,0,0,.3)}
+#start{position:absolute;left:6px;top:3px;width:58px;height:35px;border-radius:18px;border:1px solid #b7e5ff;background:-webkit-linear-gradient(#b5e7ff,#1474b7 55%,#06416f);background:linear-gradient(#b5e7ff,#1474b7 55%,#06416f);color:white;font-size:22px;text-shadow:0 1px 3px #123}
+#clock{position:absolute;right:10px;top:13px;color:white;font-size:12px;text-shadow:0 1px 2px #000}
+#startmenu{display:none;position:absolute;bottom:42px;left:5px;width:260px;height:310px;background:rgba(230,241,249,.97);border:1px solid #6d9dbb;border-radius:7px 7px 0 0;box-shadow:0 0 18px #123;padding:10px;box-sizing:border-box}
+.menuitem{padding:10px;border-bottom:1px solid #c4d4df;font-size:14px;color:#173b55}
+.window{display:none;position:absolute;left:7%;top:12%;width:86%;height:65%;max-height:440px;background:#f4f7fa;border:1px solid #d7e9f4;border-radius:7px;box-shadow:0 8px 25px rgba(0,0,0,.5);overflow:hidden}
+.titlebar{height:34px;line-height:34px;padding:0 8px;color:#12344b;font-weight:bold;background:-webkit-linear-gradient(#e9f7ff,#8dbbd5);background:linear-gradient(#e9f7ff,#8dbbd5);border-bottom:1px solid #6b9db9}
+.close{float:right;margin-top:5px;width:27px;height:23px;border:1px solid #9c4b4b;border-radius:4px;color:white;background:linear-gradient(#ed9a9a,#bd2525);font-weight:bold}
+.content{padding:12px;font-size:14px;overflow:auto;height:calc(100% - 60px);box-sizing:border-box}
+.action{padding:8px 12px;border:1px solid #8aa9bb;border-radius:4px;background:linear-gradient(#fff,#d9e7ef);margin:4px;color:#16364a}
+#browserbar{width:95%;padding:7px;border:1px solid #9aafbd;border-radius:3px}
+#paint{width:100%;height:180px;background:white;border:1px solid #9aa}
+.small{font-size:12px;color:#456}
+</style>
+</head>
+<body>
+<div id="desktop">
+<button class="icon" onclick="openWin('computer')"><span class="glyph">🖥️</span>Компьютер</button>
+<button class="icon" onclick="openWin('files')"><span class="glyph">📁</span>Документы</button>
+<button class="icon" onclick="openWin('browser')"><span class="glyph">🌐</span>Internet Explorer</button>
+<button class="icon" onclick="openWin('paint')"><span class="glyph">🎨</span>Paint</button>
+<button class="icon" onclick="openWin('about')"><span class="glyph">❔</span>О системе</button>
+</div>
+<div id="taskbar"><button id="start" onclick="toggleStart()">⊞</button><div id="clock"></div></div>
+<div id="startmenu">
+<div style="font-weight:bold;color:#174767;padding:5px">Windows 7</div>
+<div class="menuitem" onclick="openWin('computer');toggleStart()">🖥️ Компьютер</div>
+<div class="menuitem" onclick="openWin('files');toggleStart()">📁 Документы</div>
+<div class="menuitem" onclick="openWin('browser');toggleStart()">🌐 Internet Explorer</div>
+<div class="menuitem" onclick="openWin('paint');toggleStart()">🎨 Paint</div>
+<div class="menuitem" onclick="openWin('about');toggleStart()">❔ О системе</div>
+<div class="menuitem" onclick="toggleStart()">⏻ Завершение работы (демо)</div>
+</div>
+<div class="window" id="computer"><div class="titlebar">Компьютер <button class="close" onclick="closeWin('computer')">×</button></div><div class="content"><h3>Жёсткие диски</h3><p>💽 Локальный диск (C:)</p><div style="height:12px;background:#dce5ea;border:1px solid #9db1bc"><div style="width:42%;height:12px;background:#3d9bc7"></div></div><p class="small">Использовано: 42 ГБ из 100 ГБ (демо)</p><hr><p>📀 Устройства со съёмными носителями</p></div></div>
+<div class="window" id="files"><div class="titlebar">Документы <button class="close" onclick="closeWin('files')">×</button></div><div class="content"><h3>Библиотеки</h3><p>📄 Мои документы</p><p>🖼️ Изображения</p><p>🎵 Музыка</p><p>🎬 Видео</p><p class="small">Это демонстрационные папки — файлы не сохраняются.</p></div></div>
+<div class="window" id="browser"><div class="titlebar">Internet Explorer <button class="close" onclick="closeWin('browser')">×</button></div><div class="content"><input id="browserbar" value="https://example.com"><button class="action" onclick="visit()">Перейти</button><div id="webpage"><h3>Добро пожаловать</h3><p>Это макет браузера в симуляторе Windows 7.</p><p class="small">Для совместимости со старыми браузерами переход открывается в новой вкладке.</p></div></div></div>
+<div class="window" id="paint"><div class="titlebar">Paint <button class="close" onclick="closeWin('paint')">×</button></div><div class="content"><p>Простой холст Paint. Нажимай и проводи пальцем, чтобы рисовать.</p><canvas id="canvas" width="600" height="320" style="width:100%;height:180px;border:1px solid #9aa;background:white;touch-action:none"></canvas><button class="action" onclick="clearCanvas()">Очистить</button></div></div>
+<div class="window" id="about"><div class="titlebar">О системе <button class="close" onclick="closeWin('about')">×</button></div><div class="content"><h2>Windows 7</h2><p>Симулятор рабочего стола</p><p>Версия интерфейса: 1.0</p><p>Создан как веб-демо для Safari на iOS 8 и современных браузеров.</p><p class="small">Это не настоящая Windows и не запускает программы Windows.</p></div></div>
+<script>
+function openWin(id){var a=document.getElementsByClassName('window'),i;for(i=0;i<a.length;i++){a[i].style.display='none';}document.getElementById(id).style.display='block';}
+function closeWin(id){document.getElementById(id).style.display='none';}
+function toggleStart(){var m=document.getElementById('startmenu');m.style.display=(m.style.display==='block'?'none':'block');}
+function visit(){var u=document.getElementById('browserbar').value;if(u.indexOf('://')<0){u='https://'+u;}window.open(u,'_blank');}
+function tick(){var d=new Date(),h=d.getHours(),m=d.getMinutes();document.getElementById('clock').innerHTML=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+tick();setInterval(tick,1000);
+var c=document.getElementById('canvas'),ctx=c.getContext('2d'),drawing=false;
+function pos(e){var r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*c.width/r.width,y:(t.clientY-r.top)*c.height/r.height};}
+function down(e){drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);if(e.preventDefault)e.preventDefault();}
+function move(e){if(!drawing)return;var p=pos(e);ctx.lineWidth=5;ctx.lineCap='round';ctx.strokeStyle='#176ca0';ctx.lineTo(p.x,p.y);ctx.stroke();if(e.preventDefault)e.preventDefault();}
+function up(){drawing=false;}
+c.addEventListener('mousedown',down,false);c.addEventListener('mousemove',move,false);document.addEventListener('mouseup',up,false);
+c.addEventListener('touchstart',down,false);c.addEventListener('touchmove',move,false);document.addEventListener('touchend',up,false);
+function clearCanvas(){ctx.clearRect(0,0,c.width,c.height);}
+</script>
+</body>
+</html>
